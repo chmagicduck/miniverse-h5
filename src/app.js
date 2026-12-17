@@ -12,6 +12,7 @@
   const desktopGames = catalog.games.filter((game) => game.play && /^https?:\/\//i.test(game.url || ""));
   const originalBySlug = new Map(desktopGames.map((game) => [game.slug, game]));
   const blackRain = originalBySlug.get("black-rain");
+  const mobileBlackRain = blackRain ? { ...blackRain, thumb_local: "/assets/mobile/black-rain.webp" } : null;
   const gatefront = {
     slug: "gatefront",
     name: "枪火军团",
@@ -68,10 +69,10 @@
     views: "",
     descriptionZh: "化身剑主，在无尽天门中御剑闯关，自动凝剑齐射，击败妖魔并收集法器。",
     descriptionEn: "Become the sword master, ride through endless gates, auto-fire blades, defeat monsters, and collect artifacts.",
-    thumb_local: "/assets/mobile/swordfront-cover.jpg",
+    thumb_local: "/assets/mobile/swordfront-cover.webp",
   };
-  const mobileGames = [gatefront, kiRush, neonMusou, swordfront, ...(blackRain ? [blackRain] : [])];
-  const bySlug = new Map([...desktopGames, gatefront, kiRush, neonMusou, swordfront].map((game) => [game.slug, game]));
+  const mobileGames = [gatefront, kiRush, neonMusou, swordfront, ...(mobileBlackRain ? [mobileBlackRain] : [])];
+  const bySlug = new Map([...desktopGames, gatefront, kiRush, neonMusou, swordfront, ...(mobileBlackRain ? [mobileBlackRain] : [])].map((game) => [game.slug, game]));
   const favoriteKey = "miniverse-favorites-v1";
   const languageKey = "miniverse-language-v1";
   const translations = {
