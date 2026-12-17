@@ -35,9 +35,12 @@
           <a class="nav-link is-active" href="#games" data-i18n="navGames">游戏广场</a>
           <a class="nav-link" href="#about" data-i18n="navAbout">关于收录</a>
         </nav>
-        <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false" hidden>
+        <div class="header-tools">
+        <label class="search-box header-search"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜索游戏、创作者…" autocomplete="off" aria-label="搜索游戏、创作者" /></label>
+        <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false">
           <span class="heart-icon">♡</span><span data-i18n="favorites">我的收藏</span><b id="favoriteCount">0</b>
         </button>
+        </div>
         <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
       </header>
 
@@ -92,18 +95,6 @@
             <button id="desktopChannel" class="channel-tab" type="button" role="tab" data-channel="desktop" aria-selected="false" data-i18n="desktopChannel">端游频道</button>
             <span id="channelNote" class="channel-note">精选手游 · 浏览器打开</span>
           </div>
-          <div class="toolbar">
-            <div class="filter-tabs" role="group" aria-label="筛选游戏">
-              <button class="filter-tab is-selected" data-filter="all" type="button"><span data-i18n="all">全部</span> <span id="allTabCount">2</span></button>
-              <button class="filter-tab" data-filter="playable" type="button" data-i18n="playable">可游玩</button>
-              <button class="filter-tab" data-filter="favorites" type="button" data-i18n="favoriteFilter">已收藏</button>
-            </div>
-            <div class="toolbar-tools">
-              <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜索游戏、创作者…" autocomplete="off" /><kbd>/</kbd></label>
-              <label class="sort-select"><span data-i18n="sort">排序</span><select id="sortSelect" aria-label="排序"><option value="popular" data-i18n="popular">人气优先</option><option value="latest" data-i18n="latest">最近收录</option><option value="az" data-i18n="az">名称 A–Z</option></select><span class="select-chevron">⌄</span></label>
-            </div>
-          </div>
-          <div class="result-line"><span id="resultCount">正在载入作品…</span><span class="result-line-fill"></span><span class="result-aside" id="resultAside">精选手游 · 浏览器打开</span></div>
           <div id="gameGrid" class="game-grid" aria-live="polite"></div>
           <div id="emptyState" class="empty-state" hidden><span>⌕</span><strong data-i18n="emptyTitle">没有找到这颗星球</strong><p data-i18n="emptyText">试试更短的关键词，或换一个筛选条件。</p><button id="resetFilters" class="text-button" type="button" data-i18n="clearFilters">清除筛选 →</button></div>
           <div class="load-more-wrap"><button id="loadMore" class="load-more" type="button"><span data-i18n="keepExploring">继续探索</span> <span>↓</span></button><span class="load-more-note" data-i18n="universeLarge">还有更多游戏，慢慢逛</span></div>

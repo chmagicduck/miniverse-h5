@@ -131,7 +131,6 @@
     $("#heroDescription").textContent = t("intro");
     $("#creatorMeta").textContent = t("creatorMeta");
     $("#searchInput").placeholder = t("search");
-    $("#sortSelect").setAttribute("aria-label", t("sort"));
     $("#searchInput").setAttribute("aria-label", t("search"));
     $("#gameDialog").setAttribute("aria-label", t("detailsLabel"));
     $("#closeDialog").setAttribute("aria-label", t("close"));
@@ -177,9 +176,8 @@
   function gameCard(game, index) {
     const name = escapeHtml(gameName(game));
     const creator = escapeHtml(game.creator || t("communityCreator"));
-    const url = safeUrl(game.url);
     return `<article class="game-card" style="--card-index:${Math.min(index, 18)}">
-      <a class="card-art" href="${escapeHtml(url || "#")}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t("openSite"))}: ${name}">${imageMarkup(game, "game-image")}</a>
+      <button class="card-art" type="button" data-action="details" data-slug="${escapeHtml(game.slug)}" aria-label="${escapeHtml(t("viewDetails"))}: ${name}">${imageMarkup(game, "game-image")}</button>
       <div class="card-info"><h3 class="card-title">${name}</h3><div class="card-creator">${creator}</div></div>
     </article>`;
   }
@@ -190,9 +188,6 @@
     grid.innerHTML = shown.map(gameCard).join("");
     $("#emptyState").hidden = filtered.length > 0;
     $("#loadMore").hidden = filtered.length <= shown.length;
-    $("#resultCount").textContent = filtered.length ? t("selectedCount", shown.length, filtered.length) : t("noResults");
-    $("#allTabCount").textContent = activeGames.length;
-    document.querySelectorAll(".filter-tab").forEach((button) => button.classList.toggle("is-selected", button.dataset.filter === activeFilter));
     $("#favoritesToggle").classList.toggle("is-on", showOnlyFavorites);
     $("#favoritesToggle").setAttribute("aria-pressed", String(showOnlyFavorites));
     $("#totalCount").textContent = activeGames.length;
@@ -241,7 +236,7 @@
     $("#dialogTitle").textContent = gameName(game);
     const hasLikes = game.likes !== null && game.likes !== undefined && game.likes !== "";
     const hasViews = Boolean(game.views && game.views !== "—");
-    $("#dialogCreator").textContent = `${t("creator")} ${game.creator || t("communityCreator")}${hasLikes ? `　·　${numberText(game.likes)} ${t("likes")}` : ""}`;
+    $("#dialogCreator").textContent = `${t("creator")} ${game.creator || t("communityCreator")}`;
     $("#dialogSource").href = source || "#";
     $("#dialogSource").hidden = !source;
     $("#dialogSourceInline").href = source || "#";
@@ -261,9 +256,7 @@
     $("#dialogDate").textContent = formatDate(game.tweet_created_at);
     $("#dialogLikes").textContent = hasLikes ? numberText(game.likes) : "";
     $("#dialogViews").textContent = hasViews ? game.views : "";
-    $("#dialogLikeStat").hidden = !hasLikes;
-    $("#dialogViewStat").hidden = !hasViews;
-    $("#dialogStats").hidden = !hasLikes && !hasViews;
+    $("#dialogStats").hidden = true;
     const playable = Boolean(game.play && url);
     const playableBadge = $("#dialogPlayable");
     playableBadge.textContent = playable ? t("playableBadge") : t("viewSite");
@@ -281,7 +274,11 @@
     saveFavorites();
   }
 
-  grid.addEventListener("click", () => {});
+  grid.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-action='details']");
+    const game = target && bySlug.get(target.dataset.slug);
+    if (game) openGame(game);
+  });
   $("#rankingList").addEventListener("click", (event) => {
     const target = event.target.closest("[data-slug]");
     if (target && bySlug.has(target.dataset.slug)) openGame(bySlug.get(target.dataset.slug));
@@ -319,7 +316,6 @@
     visibleLimit = 24;
     renderGames();
   });
-  $("#sortSelect").addEventListener("change", (event) => { sortMode = event.target.value; visibleLimit = 24; renderGames(); });
   $("#loadMore").addEventListener("click", () => { visibleLimit += 24; renderGames(); });
   $("#resetFilters").addEventListener("click", () => {
     activeFilter = "all";
@@ -340,7 +336,6 @@
   });
 
   $("#favoriteCount").textContent = favorites.size;
-  $("#allTabCount").textContent = mobileGames.length;
   applyTranslations();
   if (/MicroMessenger/i.test(navigator.userAgent)) $("#wechatPrompt").hidden = false;
 
