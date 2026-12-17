@@ -27,8 +27,51 @@
     descriptionEn: "A browser-based tactical shooter set on a modern battlefield. Join the fight, push through the frontline, and explore the game on its original site.",
     thumb_local: "/assets/mobile/gatefront-cover.webp",
   };
-  const mobileGames = [gatefront, ...(blackRain ? [blackRain] : [])];
-  const bySlug = new Map([...desktopGames, gatefront].map((game) => [game.slug, game]));
+  const kiRush = {
+    slug: "ki-rush-eclipse",
+    name: "Ki Rush Eclipse",
+    name_zh: "龙珠：那美克星之战",
+    nameEn: "Ki Rush Eclipse",
+    creator: "Mysterymoses",
+    url: "https://kirush-eclipse.netlify.app/",
+    play: true,
+    likes: null,
+    views: "",
+    descriptionZh: "选择一位战士，挑战弗利萨，体验一场分为六个阶段的龙珠主题战斗。",
+    descriptionEn: "Choose a fighter and take on Frieza across six cinematic stages in a Dragon Ball-inspired browser game.",
+    thumb_local: "/assets/mobile/kirush-portraits.webp",
+  };
+  const neonMusou = {
+    slug: "neon-musou",
+    name: "Neon Musou",
+    name_zh: "爆裂无双",
+    nameEn: "Neon Musou",
+    creator: "页面未标注",
+    creatorEn: "Not listed",
+    url: "https://ahuiai.pages.dev/wushuang/",
+    play: true,
+    likes: null,
+    views: "",
+    descriptionZh: "一个人面对成群敌人，边移动边自动攻击，收集强化让自己越战越强。",
+    descriptionEn: "Face a horde alone. Keep moving while your character auto-attacks, collect upgrades, and grow stronger.",
+    thumb_local: "/assets/mobile/neon-musou-cover.svg",
+  };
+  const swordfront = {
+    slug: "swordfront",
+    name: "Swordfront: Nine Heavens",
+    name_zh: "剑阵天门",
+    nameEn: "Swordfront: Nine Heavens",
+    creator: "RainG (@RainG999)",
+    url: "https://rain888-ai.github.io/swordfront/",
+    play: true,
+    likes: null,
+    views: "",
+    descriptionZh: "化身剑主，在无尽天门中御剑闯关，自动凝剑齐射，击败妖魔并收集法器。",
+    descriptionEn: "Become the sword master, ride through endless gates, auto-fire blades, defeat monsters, and collect artifacts.",
+    thumb_local: "/assets/mobile/swordfront-cover.jpg",
+  };
+  const mobileGames = [gatefront, kiRush, neonMusou, swordfront, ...(blackRain ? [blackRain] : [])];
+  const bySlug = new Map([...desktopGames, gatefront, kiRush, neonMusou, swordfront].map((game) => [game.slug, game]));
   const favoriteKey = "miniverse-favorites-v1";
   const languageKey = "miniverse-language-v1";
   const translations = {
@@ -98,6 +141,7 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[character]);
   const gameName = (game) => language === "en" ? (game.nameEn || game.name_en || game.name) : (game.name_zh || window.GAME_COPY_ZH?.[game.slug]?.name || (game.slug === "black-rain" ? "黑雨" : game.name));
+  const creatorName = (game) => language === "en" ? (game.creatorEn || game.creator || t("communityCreator")) : (game.creatorZh || game.creator || t("communityCreator"));
   const imagePath = (game) => game.thumb_local ? `./public${game.thumb_local}` : "";
   const formatDate = (value) => {
     const date = new Date(value);
@@ -167,7 +211,7 @@
       if (activeFilter === "playable" && !game.play) return false;
       if ((activeFilter === "favorites" || showOnlyFavorites) && !favorites.has(game.slug)) return false;
       if (searchTerm) {
-        const haystack = `${gameName(game)} ${game.name} ${game.creator || ""} ${game.slug} ${game.tweet_text || ""}`.toLocaleLowerCase(language === "en" ? "en-US" : "zh-CN");
+        const haystack = `${gameName(game)} ${game.name} ${creatorName(game)} ${game.slug} ${game.tweet_text || ""}`.toLocaleLowerCase(language === "en" ? "en-US" : "zh-CN");
         if (!haystack.includes(searchTerm)) return false;
       }
       return true;
@@ -182,7 +226,7 @@
 
   function gameCard(game, index) {
     const name = escapeHtml(gameName(game));
-    const creator = escapeHtml(game.creator || t("communityCreator"));
+    const creator = escapeHtml(creatorName(game));
     return `<article class="game-card" style="--card-index:${Math.min(index, 18)}">
       <button class="card-art" type="button" data-action="details" data-slug="${escapeHtml(game.slug)}" aria-label="${escapeHtml(t("viewDetails"))}: ${name}">${imageMarkup(game, "game-image")}</button>
       <div class="card-info"><h3 class="card-title">${name}</h3><div class="card-creator">${creator}</div></div>
@@ -216,7 +260,7 @@
     const topGames = [...gamesInChannel()].filter((game) => game.play).sort((a, b) => number(b.likes) - number(a.likes)).slice(0, 4);
     $("#rankingList").innerHTML = topGames.map((game, index) => `<button class="ranking-item" type="button" data-slug="${escapeHtml(game.slug)}">
       <span class="ranking-number">0${index + 1}</span><span class="ranking-thumb">${imageMarkup(game, "ranking-image")}</span>
-      <span class="ranking-copy"><strong title="${escapeHtml(gameName(game))}">${escapeHtml(gameName(game))}</strong><small>${escapeHtml(game.creator || t("communityCreator"))}</small></span><span class="ranking-score">${game.likes === null || game.likes === undefined ? "" : `♥ ${numberText(game.likes)}`}</span>
+      <span class="ranking-copy"><strong title="${escapeHtml(gameName(game))}">${escapeHtml(gameName(game))}</strong><small>${escapeHtml(creatorName(game))}</small></span><span class="ranking-score">${game.likes === null || game.likes === undefined ? "" : `♥ ${numberText(game.likes)}`}</span>
     </button>`).join("");
   }
 
@@ -242,7 +286,7 @@
     $("#dialogTitle").textContent = gameName(game);
     const hasLikes = game.likes !== null && game.likes !== undefined && game.likes !== "";
     const hasViews = Boolean(game.views && game.views !== "—");
-    $("#dialogCreator").textContent = `${t("creator")} ${game.creator || t("communityCreator")}`;
+    $("#dialogCreator").textContent = `${t("creator")} ${creatorName(game)}`;
     $("#dialogSource").href = source || "#";
     $("#dialogSource").hidden = !source;
     $("#dialogSourceInline").href = source || "#";
@@ -346,9 +390,10 @@
 
   function localizedDescription(game) {
     if (language === "en") {
-      if (game.slug === "gatefront") return game.descriptionEn;
+      if (game.descriptionEn) return game.descriptionEn;
       return String(game.tweet_text || "").trim() || t("descriptionFallback");
     }
+    if (game.descriptionZh) return game.descriptionZh;
     if (game.slug === "gatefront") return game.description;
     if (game.slug === "black-rain") return "在暴雨中的欧洲城市里求生，躲开成群的丧尸，探索街区并寻找逃生机会。";
     if (game.description_zh) return game.description_zh;
