@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11120f" />
+    <meta name="description" content="小游宇宙：收录 241 款 GPT-6.3 Astra 社区浏览器游戏与互动作品。" />
+    <title>小游宇宙 · 发现下一场游戏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="小游宇宙首页">
+          <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+          <span>小游宇宙</span>
+          <span class="brand-orbit">PLAY / DISCOVER</span>
+        </a>
+        <nav class="top-nav" aria-label="主导航">
+          <a class="nav-link is-active" href="#games">游戏广场</a>
+          <a class="nav-link" href="#about">关于收录</a>
+        </nav>
+        <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false">
+          <span class="heart-icon">♡</span><span>我的收藏</span><b id="favoriteCount">0</b>
+        </button>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="heroTitle">
+          <div class="intro-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> THE ASTRA ARCADE · 社区作品精选</div>
+            <h1 id="heroTitle">下一场游戏，<br /><em>就在宇宙里。</em></h1>
+            <p class="intro-description">从创作者的灵感出发，穿梭 241 款浏览器游戏与互动作品。点开即玩，发现更多奇思妙想。</p>
+            <div class="intro-meta">
+              <span class="meta-pulse"></span><span id="updatedLabel">每日更新中</span>
+              <span class="meta-separator">/</span><span>作品来自独立创作者</span>
+            </div>
+          </div>
+          <div class="stats-panel" aria-label="作品统计">
+            <div class="stat-large"><span class="stat-number" id="totalCount">241</span><span class="stat-label">收录作品</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-pair"><span class="stat-number" id="playableCount">228</span><span class="stat-label">浏览器可玩</span></div>
+            <div class="stat-pair"><span class="stat-number" id="localImageCount">239</span><span class="stat-label">本地缩略图</span></div>
+            <span class="stats-decoration">✳</span>
+          </div>
+        </section>
+
+        <section class="feature-section" aria-label="精选推荐">
+          <article class="feature-card" id="featureCard">
+            <div class="feature-image-wrap"><img id="featureImage" alt="" /><div class="feature-gradient"></div></div>
+            <div class="feature-content">
+              <div class="feature-kicker"><span class="feature-star">✦</span> 本周精选 <span class="feature-line"></span><span>FEATURED GAME</span></div>
+              <h2 id="featureTitle">正在载入精选作品</h2>
+              <p id="featureCreator" class="feature-creator"></p>
+              <div class="feature-actions">
+                <button id="featurePlay" class="button button-primary" type="button">查看作品详情 <span>→</span></button>
+                <a id="featureDetails" class="button button-glass" target="_blank" rel="noopener noreferrer">原帖来源 <span>↗</span></a>
+              </div>
+            </div>
+            <div class="feature-side-label">01 — COMMUNITY MADE</div>
+          </article>
+          <aside class="ranking-card">
+            <div class="ranking-header"><div><span class="section-kicker">CURATED FOR YOU</span><h2>人气星球</h2></div><span class="ranking-icon">↗</span></div>
+            <div id="rankingList" class="ranking-list"></div>
+            <a href="#games" class="ranking-more">探索全部作品 <span>→</span></a>
+          </aside>
+        </section>
+
+        <section class="game-section" id="games">
+          <div class="section-heading">
+            <div><span class="section-kicker">YOUR NEXT OBSESSION</span><h2>游戏广场<span class="heading-period">.</span></h2></div>
+            <p class="section-note">一眼心动，就点开玩。</p>
+          </div>
+          <div class="toolbar">
+            <div class="filter-tabs" role="group" aria-label="筛选游戏">
+              <button class="filter-tab is-selected" data-filter="all" type="button">全部 <span id="allTabCount">241</span></button>
+              <button class="filter-tab" data-filter="playable" type="button">可试玩</button>
+              <button class="filter-tab" data-filter="favorites" type="button">已收藏</button>
+            </div>
+            <div class="toolbar-tools">
+              <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜游戏、创作者…" autocomplete="off" /><kbd>/</kbd></label>
+              <label class="sort-select"><span>排序</span><select id="sortSelect" aria-label="排序方式"><option value="popular">人气优先</option><option value="latest">最近收录</option><option value="az">名称 A–Z</option></select><span class="select-chevron">⌄</span></label>
+            </div>
+          </div>
+          <div class="result-line"><span id="resultCount">加载作品中…</span><span class="result-line-fill"></span><span class="result-aside">精选好玩 · 即开即玩</span></div>
+          <div id="gameGrid" class="game-grid" aria-live="polite"></div>
+          <div id="emptyState" class="empty-state" hidden><span>⌕</span><strong>没有找到这颗星球</strong><p>试试更短的关键词，或换一个筛选条件。</p><button id="resetFilters" class="text-button" type="button">清除筛选 →</button></div>
+          <div class="load-more-wrap"><button id="loadMore" class="load-more" type="button">继续探索 <span>↓</span></button><span class="load-more-note">宇宙很大，慢慢逛</span></div>
+        </section>
+
+        <section class="about-strip" id="about">
+          <span class="about-symbol">✳</span>
+          <div><strong>由创意驱动，由社区点亮。</strong><p>作品由社区创作者制作。点击卡片先看详情，再通过作品主页试玩；图片缩略图已保存在本项目中。</p></div>
+          <a href="https://github.com/sqwu/awesome-astra-gemini-games" target="_blank" rel="noopener noreferrer">查看收录来源 <span>↗</span></a>
+        </section>
+      </main>
+
+      <footer class="footer"><a class="footer-brand" href="#top">小游宇宙<span>✳</span></a><span>为好奇心留一块游乐场。</span><span class="footer-right">COMMUNITY GAMES · 2026</span></footer>
+    </div>
+
+    <dialog class="game-dialog" id="gameDialog" aria-label="作品详情">
+      <div class="dialog-shell">
+        <div class="dialog-topbar"><div class="dialog-brand"><span class="brand-mark small"><i></i><i></i><i></i><i></i></span><span>小游宇宙</span></div><div class="dialog-top-actions"><a id="dialogSource" class="dialog-source" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a><button id="closeDialog" class="close-dialog" type="button" aria-label="关闭">×</button></div></div>
+        <div class="dialog-detail">
+          <div class="detail-art"><img id="dialogImage" alt="" /><span class="detail-art-caption">COMMUNITY MADE</span><span class="detail-art-orbit">✳</span></div>
+          <div class="detail-copy"><span class="dialog-overline">GAME DETAILS · COMMUNITY ARCADE</span><h1 id="dialogTitle"></h1><span id="dialogCreator" class="dialog-creator"></span>
+            <div class="detail-pills"><span id="dialogPlayable" class="detail-pill"></span><span id="dialogDate" class="detail-pill"></span></div>
+            <p id="dialogDescription" class="detail-description"></p>
+            <div class="detail-stats"><span>♥ <b id="dialogLikes"></b> 喜欢</span><span>◉ <b id="dialogViews"></b> 浏览</span></div>
+            <a id="dialogSourceInline" class="detail-source" target="_blank" rel="noopener noreferrer">在 X 查看创作者原帖 <span>↗</span></a>
+          </div>
+        </div>
+        <div class="dialog-footer"><div><span class="dialog-overline">TAKE A CLOSER LOOK</span><span class="dialog-footer-note">先看看作品介绍，再决定去哪里继续探索。</span></div><div class="dialog-footer-actions"><a id="dialogExternal" class="button button-primary" target="_blank" rel="noopener noreferrer">前往作品主页 <span>↗</span></a><button id="dialogFavorite" class="button button-outline" type="button">♡ 收藏</button></div></div>
+      </div>
+    </dialog>
+
+    <script src="./public/data/games.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
