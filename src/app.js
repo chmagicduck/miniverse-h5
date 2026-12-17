@@ -48,7 +48,7 @@
       creatorPost: "在 X 查看创作者原帖", takeCloser: "作品详情", dialogNote: "先看看作品介绍，再决定去哪里继续探索。", openSite: "前往作品主页", saved: "已收藏", save: "收藏",
       viewDetails: "查看作品详情", canPlay: "可游玩", viewWork: "查看作品", communityWork: "社区作品", updatedOn: (date) => `目录更新于 ${date}`,
       mobileUpdated: "手游频道 · 精选游戏", pcUpdated: "端游频道 · 社区目录",
-      wechatTitle: "请在浏览器中打开", wechatText: "微信内可能无法正常打开游戏。请点右上角菜单，选择“在浏览器打开”。", wechatStep: "右上角菜单 → 在浏览器打开", wechatDismiss: "继续在微信查看",
+      wechatTitle: "请在浏览器中打开", wechatText: "微信内可能无法正常打开游戏。请点右上角菜单，选择“在浏览器打开”。", wechatStep: "右上角菜单 → 在浏览器打开", wechatDismiss: "关闭提示",
     },
     en: {
       title: "Mini Game Universe · Discover your next game", navGames: "Game Arcade", navAbout: "About", favorites: "Favorites",
@@ -66,7 +66,7 @@
       creatorPost: "View creator post on X", takeCloser: "GAME DETAILS", dialogNote: "Read about the game, then choose where to explore next.", openSite: "Visit game site", saved: "Saved", save: "Save",
       viewDetails: "View details", canPlay: "Playable", viewWork: "View game", communityWork: "Community game", updatedOn: (date) => `Catalog updated ${date}`,
       mobileUpdated: "Mobile channel · Curated games", pcUpdated: "Desktop channel · Community catalog",
-      wechatTitle: "Open in your browser", wechatText: "Some games may not work inside WeChat. Tap the menu in the top-right corner and choose “Open in Browser.”", wechatStep: "Top-right menu → Open in Browser", wechatDismiss: "Continue in WeChat",
+      wechatTitle: "Open in your browser", wechatText: "Some games may not work inside WeChat. Tap the menu in the top-right corner and choose “Open in Browser.”", wechatStep: "Top-right menu → Open in Browser", wechatDismiss: "Close",
     },
   };
 
@@ -177,24 +177,12 @@
   function gameCard(game, index) {
     const name = escapeHtml(gameName(game));
     const creator = escapeHtml(game.creator || t("communityCreator"));
-    const playable = Boolean(game.play && safeUrl(game.url));
-    const liked = favorites.has(game.slug);
-    const views = game.views && game.views !== "—" ? `<span>◉ ${escapeHtml(game.views)}</span>` : "";
-    const likes = game.likes !== null && game.likes !== undefined && game.likes !== "" ? `<span>♥ ${numberText(game.likes)}</span>` : "";
-    return `<article class="game-card" style="--card-index:${Math.min(index, 18)}" data-slug="${escapeHtml(game.slug)}">
-      <button class="card-art" type="button" data-action="details" data-slug="${escapeHtml(game.slug)}" aria-label="${escapeHtml(t("viewDetails"))}: ${name}">
-        ${imageMarkup(game, "game-image")}<span class="art-shade"></span><span class="art-index">${String(index + 1).padStart(2, "0")}</span>
-        <span class="art-play">${playable ? "▶" : "↗"}</span>
-        <span class="art-status ${playable ? "is-playable" : ""}"><i></i>${playable ? t("canPlay") : t("viewWork")}</span>
-      </button>
-      <div class="card-info">
-        <div class="card-title-row"><h3 title="${name}">${name}</h3><button class="card-favorite ${liked ? "is-favorite" : ""}" data-action="favorite" data-slug="${escapeHtml(game.slug)}" aria-label="${liked ? t("saved") : t("save")} ${name}" aria-pressed="${liked}">${liked ? "♥" : "♡"}</button></div>
-        <div class="card-creator">BY <span>${creator}</span></div>
-        <div class="card-meta"><span>${formatDate(game.tweet_created_at)}</span>${likes ? `<span class="meta-dot">·</span>${likes}` : ""}${views}</div>
-      </div>
+    const url = safeUrl(game.url);
+    return `<article class="game-card" style="--card-index:${Math.min(index, 18)}">
+      <a class="card-art" href="${escapeHtml(url || "#")}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t("openSite"))}: ${name}">${imageMarkup(game, "game-image")}</a>
+      <div class="card-info"><h3 class="card-title">${name}</h3><div class="card-creator">${creator}</div></div>
     </article>`;
   }
-
   function renderGames() {
     const activeGames = gamesInChannel();
     const filtered = getFilteredGames();
@@ -293,14 +281,7 @@
     saveFavorites();
   }
 
-  grid.addEventListener("click", (event) => {
-    const target = event.target.closest("[data-action]");
-    if (!target) return;
-    const game = bySlug.get(target.dataset.slug);
-    if (!game) return;
-    if (target.dataset.action === "favorite") toggleFavorite(game.slug);
-    else openGame(game);
-  });
+  grid.addEventListener("click", () => {});
   $("#rankingList").addEventListener("click", (event) => {
     const target = event.target.closest("[data-slug]");
     if (target && bySlug.has(target.dataset.slug)) openGame(bySlug.get(target.dataset.slug));

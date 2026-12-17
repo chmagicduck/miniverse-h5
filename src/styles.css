@@ -222,6 +222,11 @@ body[data-channel="mobile"] .load-more-wrap { display: none; }
 .wechat-arrow { color: #627e29; font-size: 19px; }
 .wechat-instruction strong { font-size: 13px; line-height: 1.45; }
 .wechat-card button { min-height: 44px; margin-top: 18px; padding: 0 14px; border: 0; background: transparent; color: #69715d; font-size: 14px; cursor: pointer; }
+.intro[hidden], .feature-section[hidden], .about-strip[hidden], .top-nav[hidden], .favorites-toggle[hidden] { display: none !important; }
+.footer { display: none; }
+.card-info { padding: 8px 2px 0; }
+.card-title { margin: 0; color: var(--text); font-size: 15px; font-weight: 750; line-height: 1.4; }
+.card-creator { margin-top: 3px; color: var(--muted); font-size: 12px; }
 .footer { display: flex; min-height: 81px; align-items: center; justify-content: space-between; color: var(--dim); font-size: 9px; }
 .footer-brand { color: var(--text); font-size: 12px; font-weight: 820; letter-spacing: -.06em; }
 .footer-brand span { margin-left: 4px; color: var(--lime); }
@@ -432,6 +437,8 @@ body[data-channel="mobile"] .load-more-wrap { display: none; }
   .wechat-card p { font-size: 16px; }
   .wechat-instruction strong { font-size: 14px; }
   .wechat-card button { min-height: 48px; font-size: 14px; }
+  .card-title { font-size: 16px; }
+  .card-creator { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
