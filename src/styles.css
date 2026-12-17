@@ -33,6 +33,7 @@ button, input, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
 a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 ::selection { color: #fff; background: var(--lime); }
 
@@ -438,7 +439,7 @@ body[data-channel="mobile"] .load-more-wrap { display: none; }
   .detail-stats { font-size: 11px; }
   .detail-source { font-size: 12px; }
   .dialog-footer { position: relative; z-index: 5; gap: 12px; padding: 11px 12px; background: var(--surface); }
-  .dialog-footer > div { display: none; }
+  .dialog-footer > div:first-child { display: none; }
   .dialog-footer-actions { width: 100%; }
   .dialog-footer-actions .button { min-height: 44px; font-size: 13px; }
   .wechat-card { padding: 27px 19px 18px; border-radius: 20px; }
