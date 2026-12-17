@@ -25,6 +25,8 @@ def main() -> None:
     missing = []
     games = []
     for game in source["games"]:
+        if not game.get("play") or not game.get("url"):
+            continue
         item = dict(game)
         thumb = game.get("thumb")
         if thumb:
