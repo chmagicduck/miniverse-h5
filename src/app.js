@@ -130,14 +130,17 @@
     });
     $("#heroDescription").textContent = t("intro");
     $("#creatorMeta").textContent = t("creatorMeta");
-    $("#searchInput").placeholder = t("search");
-    $("#searchInput").setAttribute("aria-label", t("search"));
-    $("#gameDialog").setAttribute("aria-label", t("detailsLabel"));
-    $("#closeDialog").setAttribute("aria-label", t("close"));
+    const searchInput = $("#searchInput");
+    if (searchInput) {
+      searchInput.placeholder = t("search");
+      searchInput.setAttribute("aria-label", t("search"));
+    }
+    $("#gameDialog")?.setAttribute("aria-label", t("detailsLabel"));
+    $("#closeDialog")?.setAttribute("aria-label", t("close"));
     $("#languageToggle").textContent = language === "zh" ? "EN" : "中文";
-    $("#languageToggle").setAttribute("aria-label", language === "zh" ? "Switch to English" : "切换到简体中文");
-    $("#mobileChannel").setAttribute("aria-selected", String(activeChannel === "mobile"));
-    $("#desktopChannel").setAttribute("aria-selected", String(activeChannel === "desktop"));
+    $("#languageToggle")?.setAttribute("aria-label", language === "zh" ? "Switch to English" : "切换到简体中文");
+    $("#mobileChannel")?.setAttribute("aria-selected", String(activeChannel === "mobile"));
+    $("#desktopChannel")?.setAttribute("aria-selected", String(activeChannel === "desktop"));
     document.querySelectorAll(".channel-tab").forEach((button) => button.classList.toggle("is-selected", button.dataset.channel === activeChannel));
     $("#dialogFavorite").textContent = currentGame ? `${favorites.has(currentGame.slug) ? "♥ " + t("saved") : "♡ " + t("save")}` : `♡ ${t("save")}`;
     renderFeature();
@@ -317,7 +320,7 @@
     renderGames();
   });
   $("#loadMore").addEventListener("click", () => { visibleLimit += 24; renderGames(); });
-  $("#resetFilters").addEventListener("click", () => {
+  $("#resetFilters")?.addEventListener("click", () => {
     activeFilter = "all";
     showOnlyFavorites = false;
     searchTerm = "";
