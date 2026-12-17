@@ -10,16 +10,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./src/styles.css?v=mobile-modal-fix" />
+    <link rel="stylesheet" href="./src/styles.css?v=wechat-guide-v1" />
   </head>
   <body>
-    <div id="wechatPrompt" class="wechat-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="wechatTitle">
+    <div id="wechatPrompt" class="wechat-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="wechatTitle" aria-describedby="wechatText">
       <div class="wechat-card">
-        <div class="wechat-mark">↗</div>
+        <div class="wechat-card-top">
+          <div class="wechat-brand"><span class="brand-mark small"><i></i><i></i><i></i><i></i></span><strong>小游宇宙</strong></div>
+          <span class="wechat-badge" data-i18n="wechatBadge">浏览器体验更完整</span>
+        </div>
+        <div class="wechat-mark" aria-hidden="true">↗</div>
+        <span class="wechat-eyebrow">OPEN IN BROWSER</span>
         <h1 id="wechatTitle" data-i18n="wechatTitle">请在浏览器中打开</h1>
-        <p data-i18n="wechatText">微信内可能无法正常打开游戏。请点右上角菜单，选择“在浏览器打开”。</p>
-        <div class="wechat-instruction"><span class="wechat-menu-dots">···</span><span class="wechat-arrow">↗</span><strong data-i18n="wechatStep">右上角菜单 → 在浏览器打开</strong></div>
-        <button id="wechatDismiss" type="button" data-i18n="wechatDismiss">关闭提示</button>
+        <p id="wechatText" data-i18n="wechatText">微信内可能无法正常加载游戏，请按下面步骤切换到浏览器继续。</p>
+        <div class="wechat-instruction" aria-label="打开方式">
+          <div class="wechat-guide-step"><span class="wechat-step-number">01</span><span class="wechat-menu-dots">···</span><span class="wechat-step-copy"><strong data-i18n="wechatMenu">点击右上角菜单</strong><small data-i18n="wechatMenuHint">找到微信页面右上角的“···”</small></span></div>
+          <div class="wechat-guide-connector"></div>
+          <div class="wechat-guide-step"><span class="wechat-step-number">02</span><span class="wechat-open-icon">↗</span><span class="wechat-step-copy"><strong data-i18n="wechatOpen">选择“在浏览器打开”</strong><small data-i18n="wechatOpenHint">使用系统浏览器继续访问</small></span></div>
+        </div>
+        <div class="wechat-footnote"><span aria-hidden="true">✳</span><span data-i18n="wechatNote">打开后即可查看作品详情并前往游戏主页。</span></div>
       </div>
     </div>
     <div class="ambient ambient-one"></div>
@@ -131,3 +140,4 @@
     <script src="./src/app.js"></script>
   </body>
 </html>
+

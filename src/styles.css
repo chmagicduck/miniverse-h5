@@ -214,18 +214,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 body[data-channel="mobile"] .toolbar,
 body[data-channel="mobile"] .result-line,
 body[data-channel="mobile"] .load-more-wrap { display: none; }
-.wechat-overlay { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(31,35,27,.58); backdrop-filter: blur(6px); }
+.wechat-overlay { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 18px; background: radial-gradient(circle at 50% 10%,rgba(128,159,64,.32),transparent 42%),rgba(31,35,27,.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .wechat-overlay[hidden] { display: none; }
-.wechat-browser #wechatPrompt[hidden] { display: grid; }
-.wechat-card { position: relative; width: min(100%, 390px); padding: 30px 24px 22px; border: 1px solid rgba(37,42,29,.12); border-radius: 22px; background: #fff; color: #272a22; box-shadow: 0 24px 90px rgba(0,0,0,.2); text-align: center; }
-.wechat-mark { display: grid; width: 56px; height: 56px; margin: 0 auto 16px; place-items: center; border-radius: 18px; background: #eff4e5; color: #627e29; font-size: 28px; font-weight: 800; }
-.wechat-card h1 { margin: 0; font-size: 22px; line-height: 1.35; }
-.wechat-card p { margin: 12px 0 20px; color: #656b5e; font-size: 15px; line-height: 1.75; }
-.wechat-instruction { display: grid; grid-template-columns: 36px 22px minmax(0,1fr); align-items: center; gap: 8px; padding: 13px; border: 1px solid #e4e8dc; border-radius: 12px; background: #f8faf4; text-align: left; }
-.wechat-menu-dots { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #e9eddf; font-size: 18px; font-weight: 800; letter-spacing: .06em; }
-.wechat-arrow { color: #627e29; font-size: 19px; }
-.wechat-instruction strong { font-size: 13px; line-height: 1.45; }
-.wechat-card button { min-height: 44px; margin-top: 18px; padding: 0 14px; border: 0; background: transparent; color: #69715d; font-size: 14px; cursor: pointer; }
+.wechat-browser #wechatPrompt[hidden] { display: grid !important; }
+.wechat-card { position: relative; width: min(100%, 400px); padding: 22px 24px 19px; border: 1px solid rgba(37,42,29,.1); border-radius: 26px; background: linear-gradient(155deg,#fff 8%,#f8faf3 100%); color: #272a22; box-shadow: 0 28px 100px rgba(0,0,0,.28); text-align: center; }
+.wechat-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wechat-brand { display: flex; align-items: center; gap: 8px; color: #272a22; font-size: 14px; letter-spacing: -.04em; }
+.wechat-brand .brand-mark { flex: 0 0 auto; }
+.wechat-badge { padding: 6px 10px; border: 1px solid rgba(98,126,41,.16); border-radius: 999px; background: #eff4e5; color: #4e681d; font-size: 11px; font-weight: 650; white-space: nowrap; }
+.wechat-mark { display: grid; width: 62px; height: 62px; margin: 25px auto 13px; place-items: center; border: 1px solid rgba(98,126,41,.12); border-radius: 21px; background: radial-gradient(circle at 28% 22%,#fff,#edf3e2 72%); color: #627e29; font-size: 30px; font-weight: 800; box-shadow: 0 8px 20px rgba(98,126,41,.1); }
+.wechat-eyebrow { display: block; color: #718453; font: 500 10px var(--mono); letter-spacing: .16em; }
+.wechat-card h1 { margin: 8px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.06em; line-height: 1.3; }
+.wechat-card p { max-width: 300px; margin: 10px auto 20px; color: #656b5e; font-size: 14px; line-height: 1.75; }
+.wechat-instruction { padding: 11px 14px; border: 1px solid #e4e8dc; border-radius: 16px; background: rgba(248,250,244,.9); text-align: left; }
+.wechat-guide-step { display: grid; min-height: 52px; grid-template-columns: 25px 38px minmax(0,1fr); align-items: center; gap: 10px; }
+.wechat-step-number { color: #919888; font: 500 10px var(--mono); }
+.wechat-menu-dots, .wechat-open-icon { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(98,126,41,.1); border-radius: 12px; background: #e9eddf; color: #536e26; font-size: 19px; font-weight: 800; letter-spacing: .04em; }
+.wechat-open-icon { background: #627e29; color: #fff; font-size: 18px; }
+.wechat-step-copy strong, .wechat-step-copy small { display: block; }
+.wechat-step-copy strong { color: #2e3327; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.wechat-step-copy small { margin-top: 2px; color: #858b7b; font-size: 11px; line-height: 1.45; }
+.wechat-guide-connector { height: 16px; margin-left: 29px; border-left: 1px dashed #bac4a9; }
+.wechat-footnote { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; padding: 14px 2px 0; border-top: 1px solid rgba(37,42,29,.08); color: #777d70; font-size: 11px; line-height: 1.6; text-align: left; }
+.wechat-footnote > span:first-child { flex: 0 0 auto; color: #718a40; font-size: 14px; }
 .intro[hidden], .feature-section[hidden], .about-strip[hidden], .top-nav[hidden], .favorites-toggle[hidden] { display: none !important; }
 .footer { display: none; }
 .card-info { padding: 8px 2px 0; }
@@ -443,11 +454,11 @@ body[data-channel="mobile"] .load-more-wrap { display: none; }
   .dialog-footer > div:first-child { display: none; }
   .dialog-footer-actions { width: 100%; }
   .dialog-footer-actions .button { min-height: 44px; font-size: 13px; }
-  .wechat-card { padding: 27px 19px 18px; border-radius: 20px; }
-  .wechat-card h1 { font-size: 23px; }
-  .wechat-card p { font-size: 16px; }
-  .wechat-instruction strong { font-size: 14px; }
-  .wechat-card button { min-height: 48px; font-size: 14px; }
+  .wechat-overlay { align-items: center; padding: 16px; }
+  .wechat-card { padding: 20px 18px 17px; border-radius: 23px; }
+  .wechat-card h1 { font-size: 24px; }
+  .wechat-card p { font-size: 14px; }
+  .wechat-step-copy strong { font-size: 13px; }
   .card-title { font-size: 16px; }
   .card-creator { font-size: 13px; }
 }
@@ -455,3 +466,4 @@ body[data-channel="mobile"] .load-more-wrap { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+

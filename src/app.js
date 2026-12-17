@@ -48,7 +48,8 @@
       creatorPost: "在 X 查看创作者原帖", takeCloser: "作品详情", dialogNote: "先看看作品介绍，再决定去哪里继续探索。", openSite: "前往作品主页", saved: "已收藏", save: "收藏",
       viewDetails: "查看作品详情", canPlay: "可游玩", viewWork: "查看作品", communityWork: "社区作品", updatedOn: (date) => `目录更新于 ${date}`,
       mobileUpdated: "手游频道 · 精选游戏", pcUpdated: "端游频道 · 社区目录",
-      wechatTitle: "请在浏览器中打开", wechatText: "微信内可能无法正常打开游戏。请点右上角菜单，选择“在浏览器打开”。", wechatStep: "右上角菜单 → 在浏览器打开", wechatDismiss: "关闭提示",
+      wechatBadge: "浏览器体验更完整", wechatTitle: "请在浏览器中继续", wechatText: "微信内可能无法正常加载游戏，请按下面步骤切换到浏览器继续。",
+      wechatMenu: "点击右上角菜单", wechatMenuHint: "找到微信页面右上角的“···”", wechatOpen: "选择“在浏览器打开”", wechatOpenHint: "使用系统浏览器继续访问", wechatNote: "打开后即可查看作品详情并前往游戏主页。",
     },
     en: {
       title: "Mini Game Universe · Discover your next game", navGames: "Game Arcade", navAbout: "About", favorites: "Favorites",
@@ -66,7 +67,8 @@
       creatorPost: "View creator post on X", takeCloser: "GAME DETAILS", dialogNote: "Read about the game, then choose where to explore next.", openSite: "Visit game site", saved: "Saved", save: "Save",
       viewDetails: "View details", canPlay: "Playable", viewWork: "View game", communityWork: "Community game", updatedOn: (date) => `Catalog updated ${date}`,
       mobileUpdated: "Mobile channel · Curated games", pcUpdated: "Desktop channel · Community catalog",
-      wechatTitle: "Open in your browser", wechatText: "Some games may not work inside WeChat. Tap the menu in the top-right corner and choose “Open in Browser.”", wechatStep: "Top-right menu → Open in Browser", wechatDismiss: "Close",
+      wechatBadge: "Better in your browser", wechatTitle: "Continue in your browser", wechatText: "Games may not load correctly inside WeChat. Follow these steps to continue in your browser.",
+      wechatMenu: "Open the menu in the top-right", wechatMenuHint: "Tap the “···” menu on this page", wechatOpen: "Choose “Open in Browser”", wechatOpenHint: "Continue with your system browser", wechatNote: "Then view game details and visit the original game site.",
     },
   };
 
@@ -307,7 +309,6 @@
     try { localStorage.setItem(languageKey, language); } catch { /* private browsing */ }
     applyTranslations();
   });
-  $("#wechatDismiss").addEventListener("click", () => { $("#wechatPrompt").hidden = true; });
   $("#favoritesToggle").addEventListener("click", () => {
     showOnlyFavorites = !showOnlyFavorites;
     activeFilter = showOnlyFavorites ? "favorites" : "all";
@@ -368,3 +369,4 @@
     return `这是一款以“${gameName(game)}”为主题的网页游戏，打开详情了解玩法，再前往游戏主页体验。`;
   }
 })();
+
