@@ -170,9 +170,11 @@
       }
       return true;
     });
-    if (sortMode === "latest") result.sort((a, b) => new Date(b.tweet_created_at || 0) - new Date(a.tweet_created_at || 0));
-    else if (sortMode === "az") result.sort((a, b) => gameName(a).localeCompare(gameName(b), language === "en" ? "en" : "zh-CN"));
-    else result.sort((a, b) => number(b.likes) - number(a.likes));
+    if (activeChannel === "desktop") {
+      if (sortMode === "latest") result.sort((a, b) => new Date(b.tweet_created_at || 0) - new Date(a.tweet_created_at || 0));
+      else if (sortMode === "az") result.sort((a, b) => gameName(a).localeCompare(gameName(b), language === "en" ? "en" : "zh-CN"));
+      else result.sort((a, b) => number(b.likes) - number(a.likes));
+    }
     return result;
   }
 
@@ -198,7 +200,6 @@
     $("#localImageCount").textContent = activeGames.filter((game) => game.thumb_local).length;
     $("#updatedLabel").textContent = activeChannel === "mobile" ? t("mobileUpdated") : getDesktopUpdatedLabel();
     $("#channelNote").textContent = activeChannel === "mobile" ? t("channelNoteMobile") : t("channelNoteDesktop");
-    $("#resultAside").textContent = activeChannel === "mobile" ? t("channelNoteMobile") : t("channelNoteDesktop");
     document.body.dataset.channel = activeChannel;
   }
 
