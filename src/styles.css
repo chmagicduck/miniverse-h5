@@ -201,6 +201,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .about-strip p { margin: 4px 0 0; color: var(--dim); font-size: 9px; line-height: 1.7; }
 .about-strip > a { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--lime); font-size: 9px; font-weight: 650; }
 .about-strip > a span { font-size: 13px; }
+.topbar { min-height: 72px; }
+.game-section { padding-top: 22px; }
+.section-heading { margin-bottom: 14px; }
+.section-heading h2 { font-size: 28px; }
+.section-heading .section-kicker { display: none; }
+.section-note { display: none; }
+body[data-channel="mobile"] .toolbar,
+body[data-channel="mobile"] .result-line,
+body[data-channel="mobile"] .load-more-wrap { display: none; }
+.wechat-overlay { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(31,35,27,.58); backdrop-filter: blur(6px); }
+.wechat-overlay[hidden] { display: none; }
+.wechat-browser #wechatPrompt[hidden] { display: grid; }
+.wechat-card { position: relative; width: min(100%, 390px); padding: 30px 24px 22px; border: 1px solid rgba(37,42,29,.12); border-radius: 22px; background: #fff; color: #272a22; box-shadow: 0 24px 90px rgba(0,0,0,.2); text-align: center; }
+.wechat-mark { display: grid; width: 56px; height: 56px; margin: 0 auto 16px; place-items: center; border-radius: 18px; background: #eff4e5; color: #627e29; font-size: 28px; font-weight: 800; }
+.wechat-card h1 { margin: 0; font-size: 22px; line-height: 1.35; }
+.wechat-card p { margin: 12px 0 20px; color: #656b5e; font-size: 15px; line-height: 1.75; }
+.wechat-instruction { display: grid; grid-template-columns: 36px 22px minmax(0,1fr); align-items: center; gap: 8px; padding: 13px; border: 1px solid #e4e8dc; border-radius: 12px; background: #f8faf4; text-align: left; }
+.wechat-menu-dots { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #e9eddf; font-size: 18px; font-weight: 800; letter-spacing: .06em; }
+.wechat-arrow { color: #627e29; font-size: 19px; }
+.wechat-instruction strong { font-size: 13px; line-height: 1.45; }
+.wechat-card button { min-height: 44px; margin-top: 18px; padding: 0 14px; border: 0; background: transparent; color: #69715d; font-size: 14px; cursor: pointer; }
 .footer { display: flex; min-height: 81px; align-items: center; justify-content: space-between; color: var(--dim); font-size: 9px; }
 .footer-brand { color: var(--text); font-size: 12px; font-weight: 820; letter-spacing: -.06em; }
 .footer-brand span { margin-left: 4px; color: var(--lime); }
@@ -342,6 +363,75 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .dialog-footer { align-items: start; flex-direction: column; gap: 11px; padding: 12px; }
   .dialog-footer-actions { width: 100%; }
   .dialog-footer-actions .button { min-height: 34px; flex: 1; font-size: 9px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .site-shell { width: calc(100% - 28px); }
+  .topbar { height: 66px; min-height: 66px; }
+  .brand { gap: 9px; font-size: 18px; }
+  .brand-mark { width: 30px; height: 30px; padding: 7px; }
+  .language-toggle { min-width: 44px; height: 40px; padding: 0 10px; font-size: 12px; }
+  .game-section { padding-top: 15px; }
+  .section-heading { margin-bottom: 12px; }
+  .section-heading h2 { font-size: 25px; letter-spacing: -.04em; }
+  .channel-switch { gap: 8px; margin: 0 0 14px; }
+  .channel-tab { min-height: 42px; padding: 0 16px; font-size: 14px; }
+  .channel-note { display: none; }
+  .filter-tabs { height: 49px; }
+  .filter-tab { font-size: 13px; }
+  .toolbar-tools { min-height: 46px; }
+  .search-box input { min-height: 38px; font-size: 13px; }
+  .sort-select, .sort-select select { font-size: 12px; }
+  .result-line { font-size: 11px; }
+  .game-grid { gap: 25px 12px; }
+  .card-art { aspect-ratio: 1.42; border-radius: 10px; }
+  .art-index { top: 8px; left: 9px; font-size: 10px; }
+  .art-play { width: 42px; height: 42px; font-size: 14px; }
+  .art-status { right: 7px; bottom: 7px; gap: 6px; padding: 6px 8px; font-size: 10px; }
+  .art-status i { width: 6px; height: 6px; }
+  .card-info { padding: 9px 1px 0; }
+  .card-title-row { gap: 4px; }
+  .card-title-row h3 { min-height: 42px; font-size: 14px; line-height: 1.5; letter-spacing: -.02em; }
+  .card-favorite { width: 30px; height: 30px; margin: -4px -4px 0 0; font-size: 21px; }
+  .card-creator { margin-top: 4px; font-size: 10px; }
+  .card-creator span { font-size: 12px; }
+  .card-meta { gap: 6px; margin-top: 9px; font-size: 10px; }
+  .ranking-header h2 { font-size: 21px; }
+  .ranking-item { min-height: 68px; }
+  .ranking-copy strong { font-size: 13px; }
+  .ranking-copy small { font-size: 11px; }
+  .load-more { min-height: 44px; font-size: 13px; }
+  .load-more-note { font-size: 11px; }
+  .about-strip strong { font-size: 13px; }
+  .about-strip p { font-size: 12px; }
+  .about-strip > a { font-size: 12px; }
+  .game-dialog { width: calc(100% - 24px); max-height: 82dvh; margin: auto 12px 12px; border-radius: 18px; }
+  .dialog-shell { grid-template-rows: 48px auto auto; height: auto; max-height: 82dvh; }
+  .dialog-topbar { padding: 0 13px; }
+  .dialog-brand { gap: 9px; font-size: 13px; }
+  .dialog-source { font-size: 12px; }
+  .close-dialog { width: 36px; height: 36px; font-size: 23px; }
+  .dialog-detail { max-height: calc(82dvh - 150px); }
+  .detail-art { height: 145px; }
+  .detail-art-caption { font-size: 10px; }
+  .detail-copy { padding: 15px 16px 17px; }
+  .detail-copy .dialog-overline, .dialog-overline { font-size: 10px; }
+  .detail-copy h1 { margin: 9px 0 6px; font-size: 25px; }
+  .dialog-creator { font-size: 12px; }
+  .detail-pill { min-height: 30px; padding: 0 10px; font-size: 11px; }
+  .detail-description { margin-top: 15px; font-size: 15px; line-height: 1.8; }
+  .detail-stats { font-size: 11px; }
+  .detail-source { font-size: 12px; }
+  .dialog-footer { gap: 12px; padding: 11px 12px; }
+  .dialog-footer > div { display: none; }
+  .dialog-footer-actions { width: 100%; }
+  .dialog-footer-actions .button { min-height: 44px; font-size: 13px; }
+  .wechat-card { padding: 27px 19px 18px; border-radius: 20px; }
+  .wechat-card h1 { font-size: 23px; }
+  .wechat-card p { font-size: 16px; }
+  .wechat-instruction strong { font-size: 14px; }
+  .wechat-card button { min-height: 48px; font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,12 +9,12 @@
     return;
   }
 
-  const desktopGames = catalog.games;
+  const desktopGames = catalog.games.filter((game) => game.play && /^https?:\/\//i.test(game.url || ""));
   const originalBySlug = new Map(desktopGames.map((game) => [game.slug, game]));
   const blackRain = originalBySlug.get("black-rain");
   const gatefront = {
     slug: "gatefront",
-    name: "枪火军团 · GATEFRONT",
+    name: "枪火军团",
     nameEn: "GATEFRONT",
     creator: "GATEFRONT",
     url: "https://xiangnningm.pages.dev/",
@@ -37,8 +37,8 @@
       eyebrow: "THE GAME UNIVERSE · 精选游戏", heroTitle: "下一场游戏，<br /><em>就在宇宙里。</em>",
       intro: "从独立创作者的灵感出发，发现值得探索的手游与端游。点开卡片先看作品详情，再前往游戏主页。",
       updated: "每日更新中", creatorMeta: "作品来自独立创作者", total: "收录作品", playableCount: "可前往游玩", localImages: "本地游戏图片",
-      featured: "精选游戏", featureDetail: "查看作品详情", visitGame: "进入游戏主页", rankingKicker: "CURATED FOR YOU", ranking: "人气星球", exploreAll: "探索本频道",
-      nextObsession: "YOUR NEXT OBSESSION", plaza: "游戏广场", sectionNote: "挑一款喜欢的，先看看详情。", mobileChannel: "手游频道", desktopChannel: "端游频道",
+      featured: "精选游戏", featureDetail: "查看作品详情", visitGame: "进入游戏主页", rankingKicker: "CURATED FOR YOU", ranking: "站长推荐", exploreAll: "探索本频道",
+      nextObsession: "YOUR NEXT OBSESSION", plaza: "站长推荐", sectionNote: "精选好玩的游戏。", mobileChannel: "手游频道", desktopChannel: "端游频道",
       channelNoteMobile: "精选手游 · 浏览器打开", channelNoteDesktop: "社区端游目录", all: "全部", playable: "可游玩", favoriteFilter: "已收藏", search: "搜索游戏、创作者…",
       sort: "排序", popular: "人气优先", latest: "最近收录", az: "名称 A–Z", loading: "正在载入作品…", selectedCount: (shown, total) => `展示 ${shown} / ${total} 款作品`,
       noResults: "没有匹配作品", emptyTitle: "没有找到这颗星球", emptyText: "试试更短的关键词，或换一个筛选条件。", clearFilters: "清除筛选 →", keepExploring: "继续探索", universeLarge: "还有更多游戏，慢慢逛",
@@ -48,14 +48,15 @@
       creatorPost: "在 X 查看创作者原帖", takeCloser: "作品详情", dialogNote: "先看看作品介绍，再决定去哪里继续探索。", openSite: "前往作品主页", saved: "已收藏", save: "收藏",
       viewDetails: "查看作品详情", canPlay: "可游玩", viewWork: "查看作品", communityWork: "社区作品", updatedOn: (date) => `目录更新于 ${date}`,
       mobileUpdated: "手游频道 · 精选游戏", pcUpdated: "端游频道 · 社区目录",
+      wechatTitle: "请在浏览器中打开", wechatText: "微信内可能无法正常打开游戏。请点右上角菜单，选择“在浏览器打开”。", wechatStep: "右上角菜单 → 在浏览器打开", wechatDismiss: "继续在微信查看",
     },
     en: {
       title: "Mini Game Universe · Discover your next game", navGames: "Game Arcade", navAbout: "About", favorites: "Favorites",
       eyebrow: "THE GAME UNIVERSE · CURATED GAMES", heroTitle: "Your next game,<br /><em>somewhere in the universe.</em>",
       intro: "Discover games from independent creators across mobile and desktop channels. Open a card for details, then visit the game’s own site.",
       updated: "Updated regularly", creatorMeta: "Made by independent creators", total: "Games listed", playableCount: "Playable links", localImages: "Local images",
-      featured: "FEATURED GAME", featureDetail: "View game details", visitGame: "Visit game site", rankingKicker: "CURATED FOR YOU", ranking: "Popular picks", exploreAll: "Explore this channel",
-      nextObsession: "YOUR NEXT OBSESSION", plaza: "Game Arcade", sectionNote: "Pick a game and explore its details.", mobileChannel: "Mobile", desktopChannel: "Desktop",
+      featured: "FEATURED GAME", featureDetail: "View game details", visitGame: "Visit game site", rankingKicker: "CURATED FOR YOU", ranking: "Editor's Picks", exploreAll: "Explore this channel",
+      nextObsession: "YOUR NEXT OBSESSION", plaza: "Editor's Picks", sectionNote: "Games selected by the site owner.", mobileChannel: "Mobile", desktopChannel: "Desktop",
       channelNoteMobile: "Featured mobile games · Play in browser", channelNoteDesktop: "Community desktop catalog", all: "All", playable: "Playable", favoriteFilter: "Favorites", search: "Search games or creators…",
       sort: "Sort", popular: "Most popular", latest: "Recently added", az: "Name A–Z", loading: "Loading games…", selectedCount: (shown, total) => `Showing ${shown} of ${total} games`,
       noResults: "No matching games", emptyTitle: "No games found", emptyText: "Try a shorter search or another filter.", clearFilters: "Clear filters →", keepExploring: "Load more", universeLarge: "More games to explore",
@@ -65,6 +66,7 @@
       creatorPost: "View creator post on X", takeCloser: "GAME DETAILS", dialogNote: "Read about the game, then choose where to explore next.", openSite: "Visit game site", saved: "Saved", save: "Save",
       viewDetails: "View details", canPlay: "Playable", viewWork: "View game", communityWork: "Community game", updatedOn: (date) => `Catalog updated ${date}`,
       mobileUpdated: "Mobile channel · Curated games", pcUpdated: "Desktop channel · Community catalog",
+      wechatTitle: "Open in your browser", wechatText: "Some games may not work inside WeChat. Tap the menu in the top-right corner and choose “Open in Browser.”", wechatStep: "Top-right menu → Open in Browser", wechatDismiss: "Continue in WeChat",
     },
   };
 
@@ -93,7 +95,7 @@
   const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[character]);
-  const gameName = (game) => language === "en" ? (game.nameEn || game.name_en || game.name) : game.name;
+  const gameName = (game) => language === "en" ? (game.nameEn || game.name_en || game.name) : (game.name_zh || window.GAME_COPY_ZH?.[game.slug]?.name || (game.slug === "black-rain" ? "黑雨" : game.name));
   const imagePath = (game) => game.thumb_local ? `./public${game.thumb_local}` : "";
   const formatDate = (value) => {
     const date = new Date(value);
@@ -211,6 +213,7 @@
     $("#updatedLabel").textContent = activeChannel === "mobile" ? t("mobileUpdated") : getDesktopUpdatedLabel();
     $("#channelNote").textContent = activeChannel === "mobile" ? t("channelNoteMobile") : t("channelNoteDesktop");
     $("#resultAside").textContent = activeChannel === "mobile" ? t("channelNoteMobile") : t("channelNoteDesktop");
+    document.body.dataset.channel = activeChannel;
   }
 
   function getDesktopUpdatedLabel() {
@@ -265,7 +268,7 @@
       dialogImage.alt = "";
       dialogImage.hidden = true;
     }
-    const description = game.slug === "gatefront" ? (language === "en" ? game.descriptionEn : game.description) : String(game.tweet_text || "").trim();
+    const description = localizedDescription(game);
     $("#dialogDescription").textContent = description || t("descriptionFallback");
     $("#dialogDate").textContent = formatDate(game.tweet_created_at);
     $("#dialogLikes").textContent = hasLikes ? numberText(game.likes) : "";
@@ -322,6 +325,7 @@
     try { localStorage.setItem(languageKey, language); } catch { /* private browsing */ }
     applyTranslations();
   });
+  $("#wechatDismiss").addEventListener("click", () => { $("#wechatPrompt").hidden = true; });
   $("#favoritesToggle").addEventListener("click", () => {
     showOnlyFavorites = !showOnlyFavorites;
     activeFilter = showOnlyFavorites ? "favorites" : "all";
@@ -357,4 +361,30 @@
   $("#favoriteCount").textContent = favorites.size;
   $("#allTabCount").textContent = mobileGames.length;
   applyTranslations();
+  if (/MicroMessenger/i.test(navigator.userAgent)) $("#wechatPrompt").hidden = false;
+
+  function localizedDescription(game) {
+    if (language === "en") {
+      if (game.slug === "gatefront") return game.descriptionEn;
+      return String(game.tweet_text || "").trim() || t("descriptionFallback");
+    }
+    if (game.slug === "gatefront") return game.description;
+    if (game.slug === "black-rain") return "在暴雨中的欧洲城市里求生，躲开成群的丧尸，探索街区并寻找逃生机会。";
+    if (game.description_zh) return game.description_zh;
+    const entry = window.GAME_COPY_ZH?.[game.slug];
+    if (entry?.description) return entry.description;
+    const theme = `${game.slug} ${gameName(game)} ${game.page_title || ""}`.toLocaleLowerCase();
+    if (/destroy|demolition|爆破|破坏|拆楼|拆城|拆建筑/.test(theme)) return "使用工具或武器破坏建筑，看看楼房倒塌和碎片飞散的效果。";
+    if (/horror|zombie|surviv|monster|恐怖|丧尸|僵尸|生存|怪兽|怪物|dead crossing|backrooms/.test(theme)) return "在危险场景里探索，避开怪物和危险，想办法完成挑战或活下来。";
+    if (/race|racer|racing|rally|drift|drive|driving|motocross|bmx|赛车|竞速|漂移|驾驶|摩托|速降/.test(theme)) return "驾驶赛车、摩托或其他载具，在赛道和道路上竞速并躲开障碍。";
+    if (/shooter|fps|gun|combat|battle|war|strike|枪战|射击|战斗|枪|火力|军团|防线/.test(theme)) return "操控角色与敌人交战，灵活走位、使用武器，完成战场挑战。";
+    if (/fishing|钓鱼|台钓/.test(theme)) return "在湖边选择钓具和鱼饵，抛竿、收线，体验钓鱼过程。";
+    if (/subway|metro|train|rail|地铁|铁路|列车/.test(theme)) return "驾驶列车沿线路行驶，按站点和提示完成一段旅程。";
+    if (/pinball|弹珠台/.test(theme)) return "控制挡板弹射小球，击中目标并尽量拿到更高分数。";
+    if (/puzzle|riddle|card|棋|牌|解谜|谜题/.test(theme)) return "观察线索并尝试不同策略，逐步解开关卡中的挑战。";
+    if (/flight|aircraft|spaceship|space|orbital|sky|飞行|太空|轨道|天空/.test(theme)) return "驾驶飞行器穿越天空或太空，避开障碍并探索周围环境。";
+    if (/village|town|city|isle|island|world|aquarium|garden|村|镇|城市|小岛|水族馆|世界/.test(theme)) return "在一个可探索的世界里漫游，发现不同地点和可以互动的内容。";
+    if (/simulator|simulation|模拟/.test(theme)) return "体验一个场景或职业的模拟玩法，按照提示操作并完成任务。";
+    return `这是一款以“${gameName(game)}”为主题的网页游戏，打开详情了解玩法，再前往游戏主页体验。`;
+  }
 })();

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>if (/MicroMessenger/i.test(navigator.userAgent)) document.documentElement.classList.add("wechat-browser");</script>
     <meta name="theme-color" content="#f7f8f3" />
     <meta name="description" content="小游宇宙：发现手游与端游，默认简体中文并支持英文。" />
     <title>小游宇宙 · 发现下一场游戏</title>
@@ -12,6 +13,15 @@
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
+    <div id="wechatPrompt" class="wechat-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="wechatTitle">
+      <div class="wechat-card">
+        <div class="wechat-mark">↗</div>
+        <h1 id="wechatTitle" data-i18n="wechatTitle">请在浏览器中打开</h1>
+        <p data-i18n="wechatText">微信内可能无法正常打开游戏。请点右上角菜单，选择“在浏览器打开”。</p>
+        <div class="wechat-instruction"><span class="wechat-menu-dots">···</span><span class="wechat-arrow">↗</span><strong data-i18n="wechatStep">右上角菜单 → 在浏览器打开</strong></div>
+        <button id="wechatDismiss" type="button" data-i18n="wechatDismiss">继续在微信查看</button>
+      </div>
+    </div>
     <div class="ambient ambient-one"></div>
     <div class="ambient ambient-two"></div>
     <div class="site-shell">
@@ -21,18 +31,18 @@
           <span>小游宇宙</span>
           <span class="brand-orbit">PLAY / DISCOVER</span>
         </a>
-        <nav class="top-nav" aria-label="主导航">
+        <nav class="top-nav" aria-label="主导航" hidden>
           <a class="nav-link is-active" href="#games" data-i18n="navGames">游戏广场</a>
           <a class="nav-link" href="#about" data-i18n="navAbout">关于收录</a>
         </nav>
-        <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false">
+        <button class="favorites-toggle" id="favoritesToggle" type="button" aria-pressed="false" hidden>
           <span class="heart-icon">♡</span><span data-i18n="favorites">我的收藏</span><b id="favoriteCount">0</b>
         </button>
         <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
       </header>
 
       <main id="top">
-        <section class="intro" aria-labelledby="heroTitle">
+        <section class="intro" aria-labelledby="heroTitle" hidden>
           <div class="intro-copy">
             <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">THE GAME UNIVERSE · 精选游戏</span></div>
             <h1 id="heroTitle" data-i18n="heroTitle">下一场游戏，<br /><em>就在宇宙里。</em></h1>
@@ -51,7 +61,7 @@
           </div>
         </section>
 
-        <section class="feature-section" aria-label="精选推荐">
+        <section class="feature-section" aria-label="精选推荐" hidden>
           <article class="feature-card" id="featureCard">
             <div class="feature-image-wrap"><img id="featureImage" alt="" /><div class="feature-gradient"></div></div>
             <div class="feature-content">
@@ -74,8 +84,8 @@
 
         <section class="game-section" id="games">
           <div class="section-heading">
-            <div><span class="section-kicker" data-i18n="nextObsession">YOUR NEXT OBSESSION</span><h2 data-i18n="plaza">游戏广场<span class="heading-period">.</span></h2></div>
-            <p class="section-note" data-i18n="sectionNote">挑一款喜欢的，先看看详情。</p>
+            <div><h2 data-i18n="plaza">站长推荐</h2></div>
+            <p class="section-note" data-i18n="sectionNote" hidden>精选好玩的游戏。</p>
           </div>
           <div class="channel-switch" role="tablist" aria-label="游戏频道">
             <button id="mobileChannel" class="channel-tab is-selected" type="button" role="tab" data-channel="mobile" aria-selected="true" data-i18n="mobileChannel">手游频道</button>
@@ -99,7 +109,7 @@
           <div class="load-more-wrap"><button id="loadMore" class="load-more" type="button"><span data-i18n="keepExploring">继续探索</span> <span>↓</span></button><span class="load-more-note" data-i18n="universeLarge">还有更多游戏，慢慢逛</span></div>
         </section>
 
-        <section class="about-strip" id="about">
+        <section class="about-strip" id="about" hidden>
           <span class="about-symbol">✳</span>
           <div><strong data-i18n="aboutTitle">由创意驱动，由社区点亮。</strong><p data-i18n="aboutText">手游与端游分频道展示。点击卡片先看详情，再通过游戏主页继续体验；项目图片资源保存在本地。</p></div>
           <a href="https://github.com/sqwu/awesome-astra-gemini-games" target="_blank" rel="noopener noreferrer"><span data-i18n="sourceLink">查看收录来源</span> <span>↗</span></a>
@@ -126,6 +136,7 @@
     </dialog>
 
     <script src="./public/data/games.js"></script>
+    <script src="./public/data/games-zh.js"></script>
     <script src="./src/app.js"></script>
   </body>
 </html>
