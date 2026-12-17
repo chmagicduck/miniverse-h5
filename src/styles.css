@@ -421,7 +421,8 @@ body[data-channel="mobile"] .load-more-wrap { display: none; }
   .about-strip strong { font-size: 13px; }
   .about-strip p { font-size: 12px; }
   .about-strip > a { font-size: 12px; }
-  .game-dialog { display: flex; width: calc(100% - 24px); height: 82dvh; max-height: 82dvh; margin: auto 12px 12px; border-radius: 18px; }
+  .game-dialog { width: calc(100% - 24px); height: 82dvh; max-height: 82dvh; margin: auto 12px 12px; border-radius: 18px; }
+  .game-dialog[open] { display: flex; }
   .dialog-shell { display: grid; width: 100%; min-height: 0; grid-template-rows: 48px minmax(0,1fr) auto; height: 100%; max-height: 100%; }
   .dialog-topbar { padding: 0 13px; }
   .dialog-brand { gap: 9px; font-size: 13px; }
